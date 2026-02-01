@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doreen 💕 Be My Valentine</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle, #ffe6eb, #ffb6c1);
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 { color: #b30059; font-size: 3em; }
+p { font-size: 1.3em; color: #800040; }
+
+button {
+    font-size: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4d88;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#ring {
+    display: none;
+    font-size: 90px;
+    animation: pop 1s infinite alternate;
+}
+#ringText {
+    font-size: 24px;
+    margin-top: 10px;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.3); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+#slideshow {
+    display: none;
+    margin-top: 20px;
+}
+#slideshow img {
+    width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+#timeline {
+    display: none;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music (will start when YES is clicked) -->
+<audio id="bgMusic" loop>
+  <source src="music/mysong.mp3" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+
+<h1>Doreen 💕</h1>
+<p id="countdown"></p>
+
+<p>
+From the moment you came into my life,<br>
+everything felt warmer and more real.
+</p>
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<button onclick="yes()">Yes 😍</button>
+
+<div id="ring">
+  💍
+  <div id="ringText">Ivan, I choose you 💖</div>
+</div>
+
+<div id="timeline">
+  <h2>Our Story 💕</h2>
+  <p>✨ The day we met</p>
+  <p>💬 Our first late-night chats</p>
+  <p>❤️ Falling for each other</p>
+  <p>💍 Choosing each other</p>
+</div>
+
+<div id="slideshow">
+    <img id="slide" src="photos/pic1.jpg">
+</div>
+
+<script>
+// Floating hearts ❤️
+setInterval(() => {
+    const h = document.createElement("div");
+    h.innerHTML = "❤️";
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (Math.random() * 20 + 20) + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}, 300);
+
+// YES button action 💍 + start music
+function yes() {
+    const audio = document.getElementById('bgMusic');
+    audio.volume = 0.9;
+    audio.play(); // Music starts here
+
+    if (navigator.vibrate) {
+        navigator.vibrate([300, 150, 300]);
+    }
+
+    document.getElementById("ring").style.display = "block";
+    document.getElementById("timeline").style.display = "block";
+    document.getElementById("slideshow").style.display = "block";
+    startSlideshow();
+
+    setTimeout(() => {
+        const msg = encodeURIComponent(
+          "Yes ❤️ I choose you,Ivan .I love you so muchhh babyy💕💍"
+        );
+        window.location.href =
+          "https://wa.me/254791246746?text=" + msg;
+    }, 45000);
+}
+
+// Slideshow 🖼
+const photos = [
+    "photos/pic1.jpg",
+    "photos/pic2.jpg",
+    "photos/pic3.jpg"
+];
+let i = 0;
+
+function startSlideshow() {
+    setInterval(() => {
+        i = (i + 1) % photos.length;
+        document.getElementById("slide").src = photos[i];
+    }, 20000);
+}
+
+// Countdown ⏳ (24th June)
+const anniversary =new Date("2026-06-24");
+
+setInterval(() => {
+    const now = new Date();
+    const diff = anniversary - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("countdown").innerHTML =
+        "⏳ " + days + " days until our anniversary 💖";
+}, 10000);
+
+// Fireworks 🎆 on anniversary day only
+function isAnniversaryToday() {
+    const d = new Date();
+    return d.getMonth() === 5 && d.getDate() === 24; // June = 5
+}
+
+function fireworks() {
+    for (let i = 0; i < 40; i++) {
+        const f = document.createElement("div");
+        f.innerHTML = "🎆";
+        f.style.position = "fixed";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 100 + "vh";
+        f.style.fontSize = "30px";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 2000);
+    }
+}
+
+if (isAnniversaryToday()) {
+    setInterval(fireworks, 1500);
+}
+</script>
+
+</body>
+</html>

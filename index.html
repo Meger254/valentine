@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Doreen 💖</title>
+<style>
+body {
+    background: linear-gradient(to right, #ffafbd, #ffc3a0);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+.box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+input, button {
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+button {
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background: #ff4d88;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>💌 Secret Page 💌</h2>
+    <p>Only for you, Doreen 💖</p>
+    <input type="password" id="pass" placeholder="Our secret 💕">
+    <br>
+    <button onclick="check()">Enter</button>
+</div>
+
+<script>
+function check() {
+    if (document.getElementById("pass").value === "ivanlovesdoreen") {
+        window.location.href = "love.html";
+    } else {
+        alert("Wrong password 😌");
+    }
+}
+</script>
+
+</body>
+</html>
